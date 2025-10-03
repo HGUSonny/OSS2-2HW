@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>메모 수정</title>
+    <script>
+      function checkEdit() {
+        if (confirm("게시물을 수정할까요?")) {
+          alert("수정되었습니다");
+        }
+        location.href = "index.html";
+      }
+    </script>
+  </head>
+  <body>
+    <h1>메모 수정</h1>
+    제목: <input type="text" value="첫번째 메모" /><br />
+    내용: <textarea>오늘은 부트스트랩 연습</textarea><br />
+    작성자: <input type="text" value="홍길동" /><br />
+    작성일: <input type="date" value="2025-09-30" /><br />
+    중요도:
+    <select>
+      <option selected>높음</option></select
+    ><br />
+    태그: <input type="text" value="공부" /><br /><br />
+
+    <button onclick="checkEdit()">확인</button>
+    <button onclick="location.href='index.html'">취소</button>
+  </body>
+</html>

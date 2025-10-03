@@ -1,0 +1,33 @@
+/* 공통 */
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+td,
+th {
+  padding: 8px;
+  border: 1px solid #ccc;
+}
+
+/* 데스크탑 */
+@media (min-width: 768px) {
+  body {
+    background-color: #f9f9f9;
+  }
+}
+
+/* 모바일 */
+@media (max-width: 767px) {
+  body {
+    background-color: #eef;
+  }
+  table,
+  td,
+  th {
+    font-size: 12px;
+  }
+}

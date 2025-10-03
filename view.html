@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>메모 보기</title>
+  </head>
+  <body>
+    <h1>메모 보기</h1>
+    <p>제목: 첫번째 메모</p>
+    <p>내용: 오늘은 부트스트랩 연습</p>
+    <p>작성자: 홍길동</p>
+    <p>작성일: 2025-09-30</p>
+    <p>중요도: 높음</p>
+    <p>태그: 공부</p>
+
+    <button onclick="location.href='add.html'">추가</button>
+    <button
+      onclick="if(confirm('게시물을 삭제할까요?')) alert('삭제되었습니다'); location.href='index.html';"
+    >
+      삭제
+    </button>
+    <button onclick="location.href='edit.html'">수정</button>
+    <button onclick="location.href='index.html'">목록</button>
+  </body>
+</html>

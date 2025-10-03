@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>메모 추가</title>
+    <script>
+      function checkForm() {
+        let title = document.getElementById("title").value;
+        let content = document.getElementById("content").value;
+        let author = document.getElementById("author").value;
+        let date = document.getElementById("date").value;
+
+        if (title == "") {
+          title = ".";
+        }
+        alert("게시물이 추가됩니다");
+        location.href = "index.html";
+        return false;
+      }
+    </script>
+  </head>
+  <body>
+    <h1>메모 추가</h1>
+    <form onsubmit="return checkForm()">
+      제목: <input type="text" id="title" /><br />
+      내용: <textarea id="content"></textarea><br />
+      작성자: <input type="text" id="author" /><br />
+      작성일: <input type="date" id="date" /><br />
+      중요도:
+      <select>
+        <option>낮음</option>
+        <option>보통</option>
+        <option>높음</option></select
+      ><br />
+      태그: <input type="text" /><br /><br />
+      <input type="submit" value="확인" />
+      <button type="button" onclick="location.href='index.html'">취소</button>
+    </form>
+  </body>
+</html>
