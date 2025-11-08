@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>상품 관리</title>
+    <style>
+      body {
+        font-family: Malgun Gothic, system-ui, sans-serif;
+        margin: 24px;
+      }
+      h1 {
+        margin-bottom: 12px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 8px;
+        text-align: left;
+      }
+      th {
+        background: #f6f7f8;
+      }
+      input,
+      select,
+      button {
+        padding: 6px;
+        font-size: 14px;
+        margin: 4px;
+      }
+      .muted {
+        color: #666;
+      }
+      .ok {
+        background: #e6ffed;
+        border: 1px solid #a7f3d0;
+        padding: 2px 6px;
+        border-radius: 4px;
+      }
+      .warn {
+        background: #fff7ed;
+        border: 1px solid #fdba74;
+        padding: 2px 6px;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>상품 관리</h1>
+
+    <button id="btnLoad">목록 새로고침</button>
+    <span class="muted">API: http://localhost:3000/products</span>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>SKU</th>
+          <th>품명</th>
+          <th>가격</th>
+          <th>수량</th>
+          <th>구매일</th>
+          <th>재고</th>
+          <th>상태</th>
+          <th>액션</th>
+        </tr>
+      </thead>
+      <tbody id="tbody">
+        <tr>
+          <td colspan="9" class="muted">데이터를 불러오세요.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr />
+
+    <form id="form" autocomplete="off">
+      <input type="hidden" id="id" />
+      <label>SKU: <input id="sku" required /></label>
+      <label>품명: <input id="item" required /></label>
+      <label
+        >가격: <input id="price" type="number" min="0" step="100" required
+      /></label>
+      <label
+        >수량: <input id="quantity" type="number" min="0" required
+      /></label>
+      <label>구매일: <input id="purchasedAt" type="date" required /></label>
+      <label>재고 있음: <input id="stock" type="checkbox" /></label>
+      <label
+        >상태:
+        <select id="status">
+          <option value="ACTIVE">ACTIVE</option>
+          <option value="OUT_OF_STOCK">OUT_OF_STOCK</option>
+          <option value="DISCONTINUED">DISCONTINUED</option>
+        </select>
+      </label>
+      <br />
+      <button type="submit">저장(추가/수정)</button>
+      <button type="button" id="btnReset">폼 초기화</button>
+    </form>
+
+    <script>
+      const API = "http://localhost:3000/products";
+      const $ = (s) => document.querySelector(s);
+      const tbody = $("#tbody");
+      const form = $("#form");
+      const fields = {
+        id: $("#id"),
+        sku: $("#sku"),
+        item: $("#item"),
+        price: $("#price"),
+        quantity: $("#quantity"),
+        purchasedAt: $("#purchasedAt"),
+        stock: $("#stock"),
+        status: $("#status"),
+      };
+
+      // ✅ 목록 보기
+      function loadList() {
+        fetch(API)
+          .then((r) => r.json())
+          .then((list) => {
+            if (!list.length)
+              return (tbody.innerHTML = `<tr><td colspan="9">데이터 없음</td></tr>`);
+            tbody.innerHTML = list
+              .map(
+                (p) => `
+            <tr>
+              <td>${p.id}</td>
+              <td>${p.sku}</td>
+              <td>${p.item}</td>
+              <td>${p.price.toLocaleString()}</td>
+              <td>${p.quantity}</td>
+              <td>${p.purchasedAt}</td>
+              <td>${
+                p.stock
+                  ? '<span class="ok">있음</span>'
+                  : '<span class="warn">없음</span>'
+              }</td>
+              <td>${p.status}</td>
+              <td>
+                <button onclick="editOne(${p.id})">수정</button>
+                <button onclick="deleteOne(${p.id})">삭제</button>
+              </td>
+            </tr>`
+              )
+              .join("");
+          })
+          .catch(
+            () => (tbody.innerHTML = `<tr><td colspan="9">서버 오류</td></tr>`)
+          );
+      }
+
+      // ✅ 폼 읽기
+      function readForm() {
+        return {
+          sku: fields.sku.value.trim(),
+          item: fields.item.value.trim(),
+          price: Number(fields.price.value || 0),
+          quantity: Number(fields.quantity.value || 0),
+          purchasedAt: fields.purchasedAt.value,
+          stock: !!fields.stock.checked,
+          status: fields.status.value,
+        };
+      }
+
+      // ✅ 폼 초기화
+      function resetForm() {
+        form.reset();
+        fields.id.value = "";
+      }
+      $("#btnReset").addEventListener("click", resetForm);
+
+      // ✅ 추가 / 수정
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = readForm();
+        const id = fields.id.value.trim();
+        if (id) {
+          // 수정
+          fetch(`${API}/${id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          })
+            .then((res) => {
+              if (res.ok) {
+                alert("수정 완료!");
+                resetForm();
+                loadList();
+              } else alert("수정 실패: " + res.status);
+            })
+            .catch(() => alert("서버 연결 실패"));
+        } else {
+          // 추가
+          getNextFreeId().then((nextId) => {
+            const newItem = { id: nextId, ...data };
+            fetch(API, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(newItem),
+            })
+              .then((res) => {
+                if (res.status === 201) {
+                  alert("추가 완료!");
+                  resetForm();
+                  loadList();
+                } else alert("추가 실패: " + res.status);
+              })
+              .catch(() => alert("서버 연결 실패"));
+          });
+        }
+      });
+
+      // ✅ 수정 준비 (데이터 불러와 폼에 채움)
+      window.editOne = (id) => {
+        fetch(`${API}/${id}`)
+          .then((r) => r.json())
+          .then((p) => {
+            fields.id.value = p.id;
+            fields.sku.value = p.sku;
+            fields.item.value = p.item;
+            fields.price.value = p.price;
+            fields.quantity.value = p.quantity;
+            fields.purchasedAt.value = p.purchasedAt;
+            fields.stock.checked = !!p.stock;
+            fields.status.value = p.status;
+            window.scrollTo(0, document.body.scrollHeight);
+          })
+          .catch(() => alert("조회 실패"));
+      };
+
+      // ✅ 삭제
+      window.deleteOne = (id) => {
+        if (!confirm(`ID ${id} 항목을 삭제할까요?`)) return;
+        fetch(`${API}/${id}`, { method: "DELETE" })
+          .then((res) => {
+            if (res.ok) {
+              alert("삭제 완료!");
+              loadList();
+            } else alert("삭제 실패: " + res.status);
+          })
+          .catch(() => alert("서버 연결 실패"));
+      };
+
+      // ✅ 다음 빈 id 계산
+      function getNextFreeId() {
+        return fetch(API)
+          .then((r) => r.json())
+          .then((list) => {
+            const used = new Set(
+              list.map((p) => Number(p.id)).filter((n) => n > 0)
+            );
+            let i = 1;
+            while (used.has(i)) i++;
+            return i;
+          });
+      }
+
+      $("#btnLoad").addEventListener("click", loadList);
+      window.addEventListener("load", loadList);
+    </script>
+  </body>
+</html>

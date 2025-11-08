@@ -1,0 +1,104 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "sku": "P-202501",
+      "item": "Wireless Mouse",
+      "price": 19900,
+      "quantity": 35,
+      "purchasedAt": "2025-10-01",
+      "stock": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "2",
+      "sku": "P-202502",
+      "item": "Mechanical Keyboard",
+      "price": 89000,
+      "quantity": 12,
+      "purchasedAt": "2025-09-20",
+      "stock": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "3",
+      "sku": "P-202503",
+      "item": "USB-C Hub 6-in-1",
+      "price": 34900,
+      "quantity": 8,
+      "purchasedAt": "2025-09-15",
+      "stock": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "4",
+      "sku": "P-202504",
+      "item": "27\" 4K Monitor",
+      "price": 329000,
+      "quantity": 5,
+      "purchasedAt": "2025-08-30",
+      "stock": true,
+      "status": "ACTIVE"
+    },
+    {
+      "sku": "P-202505",
+      "item": "Webcam 1080p",
+      "price": 49000,
+      "quantity": 18,
+      "purchasedAt": "2025-08-25",
+      "stock": true,
+      "status": "ACTIVE",
+      "id": "5"
+    },
+    {
+      "id": 6,
+      "sku": "P-202506",
+      "item": "C-type",
+      "price": 10000,
+      "quantity": 22,
+      "purchasedAt": "2025-12-31",
+      "stock": true,
+      "status": "ACTIVE"
+    },
+    {
+      "id": 7,
+      "sku": "P-202507",
+      "item": "Micro-5pin",
+      "price": 5000,
+      "quantity": 1932,
+      "purchasedAt": "2013-12-03",
+      "stock": true,
+      "status": "DISCONTINUED"
+    },
+    {
+      "id": 8,
+      "sku": "P-202508",
+      "item": "I-phone",
+      "price": 15000,
+      "quantity": 83,
+      "purchasedAt": "2023-11-21",
+      "stock": false,
+      "status": "ACTIVE"
+    },
+    {
+      "id": 9,
+      "sku": "ABCD",
+      "item": "EFG",
+      "price": 1234500,
+      "quantity": 9,
+      "purchasedAt": "2024-01-01",
+      "stock": false,
+      "status": "OUT_OF_STOCK"
+    },
+    {
+      "id": 10,
+      "sku": "HIJK",
+      "item": "LMN",
+      "price": 98700,
+      "quantity": 3,
+      "purchasedAt": "2020-02-11",
+      "stock": true,
+      "status": "DISCONTINUED"
+    }
+  ]
+}
